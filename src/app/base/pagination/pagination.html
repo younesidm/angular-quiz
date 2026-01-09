@@ -1,0 +1,11 @@
+<nav class="d-flex justify-content-center mt-3">
+  <ul class="pagination">
+    <li
+      *ngFor="let i of [].constructor(total); let idx = index"
+      class="page-item"
+      [class.active]="idx === current"
+    >
+      <button class="page-link" (click)="goTo(idx)">{{ idx + 1 }}</button>
+    </li>
+  </ul>
+</nav>

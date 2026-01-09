@@ -1,0 +1,13 @@
+<div class="card shadow mb-3">
+  <div class="card-body">
+    <h5>Question: {{ question.name }}</h5>
+
+    <!-- Options -->
+    <app-option3
+      [options]="question.options"
+      [questionId]="question.id"
+      [checkedAnswers]="checkedAnswers"
+      (selected)="onSelect($event)">
+    </app-option3>
+  </div>
+</div>

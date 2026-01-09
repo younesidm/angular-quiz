@@ -1,0 +1,28 @@
+<div class="container mt-4">
+
+  <!-- Quiz title -->
+  <div class="text-center mb-4">
+    <h2>{{ data.name }}</h2>
+    <p class="text-muted">{{ data.description }}</p>
+  </div>
+
+  <!-- Current question -->
+  <app-question3
+    [question]="data.questions[page]"
+    [checkedAnswers]="selectedAnswers"
+    (answered)="onAnswer($event.questionId, $event.optionId)">
+  </app-question3>
+
+  <!-- Pagination -->
+  <app-pagination
+    [total]="data.questions.length"
+    [current]="page"
+    (changePage)="goTo($event)">
+  </app-pagination>
+
+  <!-- Previous / Next buttons -->
+  <div class="d-flex justify-content-between mt-3">
+    <button class="btn btn-outline-secondary" (click)="prev()" [disabled]="page===0">Previous</button>
+    <button class="btn btn-primary" (click)="next()" [disabled]="page===data.questions.length-1">Next</button>
+  </div>
+</div>
